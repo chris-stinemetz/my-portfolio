@@ -1,0 +1,31 @@
+# Node modules
+node_modules/
+
+# Local env / secrets
+.env
+.env.local
+.env.*.local
+
+# Private keys / certs
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+
+# Tooling / caches
+.cache
+.vite
+coverage
+.nyc_output
+
+# Build artifacts
+dist
+build
+
+# Editor directories and files (keep extensions.json)
+.vscode/*
+!.vscode/extensions.json
+
+# OS / misc
+.DS_Store

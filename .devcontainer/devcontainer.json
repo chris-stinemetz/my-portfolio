@@ -1,0 +1,14 @@
+{
+  "name": "stiner-dev",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:dev-22-bullseye",
+  "remoteUser": "node",
+  "customizations": {
+    "vscode": {
+      "extensions": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint"]
+    }
+  },
+  "mounts": [
+    "source=${localEnv:HOME}/.ssh,target=/home/node/.ssh,type=bind,consistency=cached"
+  ],
+  "forwardPorts": [5173]
+}

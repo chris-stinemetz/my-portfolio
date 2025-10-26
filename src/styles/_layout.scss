@@ -1,0 +1,73 @@
+@use "variables" as *;
+
+body {
+  margin: 0;
+  font-family: $font-stack;
+  background-color: $color-bg;
+  color: $color-text;
+  transition: background-color 0.3s, color 0.3s;
+
+  &.dark {
+    background-color: $color-bg-dark;
+    color: $color-text-dark;
+  }
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: $color-primary;
+  color: white;
+
+  nav ul {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    color: white;
+    text-decoration: none;
+  }
+
+  #theme-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+}
+
+main {
+  padding: 2rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+
+  body.dark & {
+    background: #1e1e1e;
+    border-color: #444;
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid #ddd;
+  margin-top: 3rem;
+}
