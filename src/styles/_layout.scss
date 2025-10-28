@@ -1,73 +1,85 @@
-@use "variables" as *;
+@use "variables" as var;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
+  font-family: var.$font-stack;
   margin: 0;
-  font-family: $font-stack;
-  background-color: $color-bg;
-  color: $color-text;
-  transition: background-color 0.3s, color 0.3s;
-
-  &.dark {
-    background-color: $color-bg-dark;
-    color: $color-text-dark;
-  }
+  padding: 0;
 }
 
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 2rem;
-  background: $color-primary;
-  color: white;
+// body {
+//   margin: 0;
+//   font-family: $font-stack;
+//   background-color: $color-bg;
+//   color: $color-text;
+//   transition: background-color 0.3s, color 0.3s;
 
-  nav ul {
-    display: flex;
-    gap: 1rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
+//   &.dark {
+//     background-color: $color-bg-dark;
+//     color: $color-text-dark;
+//   }
+// }
 
-  a {
-    color: white;
-    text-decoration: none;
-  }
+// header {
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-between;
+//   padding: 1rem 2rem;
+//   background: $color-primary;
+//   color: white;
 
-  #theme-toggle {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 1.25rem;
-    cursor: pointer;
-  }
-}
+//   nav ul {
+//     display: flex;
+//     gap: 1rem;
+//     list-style: none;
+//     margin: 0;
+//     padding: 0;
+//   }
 
-main {
-  padding: 2rem;
-}
+//   a {
+//     color: white;
+//     text-decoration: none;
+//   }
 
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-}
+//   #theme-toggle {
+//     background: none;
+//     border: none;
+//     color: white;
+//     font-size: 1.25rem;
+//     cursor: pointer;
+//   }
+// }
 
-.project-card {
-  padding: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  background: white;
+// main {
+//   padding: 2rem;
+// }
 
-  body.dark & {
-    background: #1e1e1e;
-    border-color: #444;
-  }
-}
+// .project-grid {
+//   display: grid;
+//   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+//   gap: 1rem;
+// }
 
-footer {
-  text-align: center;
-  padding: 1rem;
-  border-top: 1px solid #ddd;
-  margin-top: 3rem;
-}
+// .project-card {
+//   padding: 1rem;
+//   border: 1px solid #ccc;
+//   border-radius: 6px;
+//   background: white;
+
+//   body.dark & {
+//     background: #1e1e1e;
+//     border-color: #444;
+//   }
+// }
+
+// footer {
+//   text-align: center;
+//   padding: 1rem;
+//   border-top: 1px solid #ddd;
+//   margin-top: 3rem;
+// }

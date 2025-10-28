@@ -4,49 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chris Stinemetz | Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="/src/assets/images/vite.svg" />
   </head>
   <body>
-    <header class="site-header">
-      <h1>Chris Stinemetz</h1>
-      <nav>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <button id="theme-toggle">🌓</button>
-    </header>
-
-    <main>
-      <section id="about">
-        <h2>About Me</h2>
-        <p>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Hi, I'm Chris Stinemetz</h1>
+        <p class="hero-subtitle">
           DevOps engineer passionate about automation, cloud, and building cool
           tools.
         </p>
-      </section>
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+      </div>
+    </section>
 
-      <section id="projects">
-        <h2>Projects</h2>
-        <div class="project-grid">
-          <div class="project-card">Project 1</div>
-          <div class="project-card">Project 2</div>
-          <div class="project-card">Project 3</div>
-        </div>
-      </section>
-
-      <section id="contact">
-        <h2>Contact</h2>
-        <p>
-          Reach me at <a href="mailto:chris@example.com">chris@example.com</a>
-        </p>
-      </section>
+    <!-- Stubbed Content -->
+    <main>
+      <section id="about" style="display: none"></section>
+      <section id="projects" style="display: none"></section>
+      <section id="contact" style="display: none"></section>
     </main>
 
-    <footer>
-      <p>&copy; 2025 Chris Stinemetz</p>
-    </footer>
+    <footer style="display: none"></footer>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

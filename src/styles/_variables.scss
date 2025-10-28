@@ -1,7 +1,29 @@
-$font-stack: "Inter", sans-serif;
-$color-bg: #fdfdfd;
-$color-text: #222;
-$color-primary: #2563eb;
+// Font
+$font-stack: "Montserrat", sans-serif;
 
-$color-bg-dark: #121212;
-$color-text-dark: #f1f1f1;
+// Primary Colors
+$color-primary: #2563eb; // Blue (Primary)
+$color-primary-light: #60a5fa; // Light Blue
+$color-primary-dark: #1e40af; // Dark Blue
+
+// Secondary Colors
+$color-secondary: #f59e0b; // Amber (Secondary)
+$color-secondary-light: #fbbf24; // Light Amber
+$color-secondary-dark: #b45309; // Dark Amber
+
+// Neutral Colors
+$color-bg: #fdfdfd; // Light Background
+$color-bg-dark: #121212; // Dark Background
+$color-text: #222; // Dark Text
+$color-text-light: #f1f1f1; // Light Text
+
+// Accent Colors
+$color-accent: #10b981; // Green (Accent)
+$color-accent-light: #6ee7b7; // Light Green
+$color-accent-dark: #047857; // Dark Green
+
+// Gradient Colors
+$gradient-start: #1e1e1e; // Dark Gray
+// $gradient-end: #333; // Lighter Gray
+// $gradient-end: #444; // Even Lighter Gray
+$gradient-end: #555; // Lightest Gray
