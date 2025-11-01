@@ -2,14 +2,19 @@
 $font-stack: "Montserrat", sans-serif;
 
 // Primary Colors
-$color-primary: #2563eb; // Blue (Primary)
-$color-primary-light: #60a5fa; // Light Blue
-$color-primary-dark: #1e40af; // Dark Blue
+$color-primary: #38594a; // Deep Olive Green
+$color-primary-light: #5f725c; // Muted Olive Green
+$color-primary-dark: #2c4538; // Dark Olive Green
 
 // Secondary Colors
-$color-secondary: #f59e0b; // Amber (Secondary)
-$color-secondary-light: #fbbf24; // Light Amber
-$color-secondary-dark: #b45309; // Dark Amber
+$color-secondary: #594622; // Earthy Brown
+$color-secondary-light: #d98f4e; // Warm Tan
+$color-secondary-dark: #4a371b; // Dark Brown
+
+// Accent Colors
+$color-accent: #f28627; // Vibrant Orange
+$color-accent-light: #f27127; // Bright Orange
+$color-accent-dark: #c25e1f; // Deep Orange
 
 // Neutral Colors
 $color-bg: #fdfdfd; // Light Background
@@ -17,13 +22,7 @@ $color-bg-dark: #121212; // Dark Background
 $color-text: #222; // Dark Text
 $color-text-light: #f1f1f1; // Light Text
 
-// Accent Colors
-$color-accent: #10b981; // Green (Accent)
-$color-accent-light: #6ee7b7; // Light Green
-$color-accent-dark: #047857; // Dark Green
-
 // Gradient Colors
-$gradient-start: #1e1e1e; // Dark Gray
-// $gradient-end: #333; // Lighter Gray
-// $gradient-end: #444; // Even Lighter Gray
-$gradient-end: #555; // Lightest Gray
+$gradient-start: $color-primary; // Deep Olive Green
+$gradient-middle: $color-secondary; // Earthy Brown
+$gradient-end: $color-accent; // Vibrant Orange
