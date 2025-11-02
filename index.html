@@ -11,26 +11,82 @@
     <link rel="icon" type="image/png" href="/src/assets/images/vite.svg" />
   </head>
   <body>
-    <!-- Hero Section -->
-    <section id="hero" class="hero">
-      <div class="hero-content">
-        <h1 class="hero-title">Hi, I'm Chris Stinemetz</h1>
-        <p class="hero-subtitle">
-          DevOps engineer passionate about automation, cloud, and building cool
-          tools.
-        </p>
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-      </div>
-    </section>
+    <div class="page-container">
+      <header>
+        <nav>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#expertise">Expertise</a></li>
+          </ul>
+        </nav>
+      </header>
 
-    <!-- Stubbed Content -->
-    <main>
-      <section id="about" style="display: none"></section>
-      <section id="projects" style="display: none"></section>
-      <section id="contact" style="display: none"></section>
-    </main>
+      <main id="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+          <div class="hero-content">
+            <h1 class="hero-title">Hi, I'm Chris Stinemetz</h1>
+            <p class="hero-subtitle">
+              DevOps engineer passionate about automation, cloud, and building
+              cool tools.
+            </p>
+            <a href="#expertise" class="btn btn-primary">View My Expertise</a>
+          </div>
+          <div class="hero-about">
+            <h2>About Me</h2>
+            <p>
+              I am a DevOps engineer with expertise in Kubernetes, Docker, and
+              GitOps workflows. I specialize in managing clusters, deploying
+              workloads, and building Helm charts to support scalable
+              applications. I also have experience with ArgoCD for GitOps,
+              Crossplane for infrastructure as code (IaC), and crafting
+              efficient Dockerfiles.
+            </p>
+          </div>
+        </section>
 
-    <footer style="display: none"></footer>
+        <!-- Expertise Section -->
+        <section id="expertise" class="expertise">
+          <div class="container">
+            <h2>My Expertise</h2>
+            <div class="cards">
+              <div class="card">
+                <h3>Kubernetes</h3>
+                <p>
+                  Managing clusters, deploying workloads, and building Helm
+                  charts to support scalable applications.
+                </p>
+              </div>
+              <div class="card">
+                <h3>GitOps</h3>
+                <p>
+                  Implementing GitOps workflows using ArgoCD for automated and
+                  reliable deployments.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Infrastructure as Code</h3>
+                <p>
+                  Building and managing infrastructure using Crossplane for IaC.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Docker</h3>
+                <p>
+                  Crafting efficient Dockerfiles and containerizing applications
+                  for development and production.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>&copy; 2025 Chris Stinemetz. All rights reserved.</p>
+      </footer>
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
