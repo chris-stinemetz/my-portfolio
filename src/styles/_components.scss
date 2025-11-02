@@ -1,5 +1,24 @@
-@use "_variables" as var;
+// Components (presentational) styles
+// Purpose: reusable UI pieces and visual styles:
+// - nav link visuals, spacing and hover states
+// - button styles, card visuals, gradients and color usage
+// - any component-specific color/typography rules
+//
+// Keep these focused on appearance so they can be reused across pages.
 
+@use "variables" as var;
+
+/* Page-level background and top-level color theme for this design.
+   This is presentational — kept here so layout stays structural-only. */
+.page-container {
+  background: var.$color-primary-dark;
+  color: var.$color-text-light;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Gradient helper class for sections or backgrounds */
 .gradient-background {
   background: linear-gradient(
     360deg,
@@ -7,139 +26,113 @@
     var.$gradient-middle,
     var.$gradient-end
   );
-  color: var.$color-text-light; // Ensure text is readable on the gradient
+  color: var.$color-text-light;
 }
 
-.page-container {
-  // @extend .gradient-background;
-  background: var.$color-primary-dark;
-  color: var.$color-text-light; // Ensure text is readable on the gradient
-  min-height: 100vh; // Ensure it covers the full viewport height
+// Header visuals: brand, header-inner layout helpers, and theme toggle button
+.header-inner {
   display: flex;
-  flex-direction: column;
-}
-
-header {
-  padding: 1rem 2rem; // Add padding to move the navbar away from the edges
-  position: sticky; // Make the navbar stick to the top
-  top: 0; // Ensure it stays at the top
-  z-index: 1000; // Ensure it stays above other content
-
-  nav {
-    display: flex;
-    justify-content: flex-end; // Align links to the right
-    align-items: center; // Vertically center the links
-    gap: 2rem; // Add spacing between the links
-
-    ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem; // Evenly space the links
-      padding: 0;
-      margin: 0;
-
-      li {
-        a {
-          color: #fff; // Set the text color to white
-          text-decoration: none;
-          font-weight: bold; // Make the links stand out
-          font-size: 1rem; // Adjust the font size
-
-          &:hover {
-            text-decoration: underline; // Add underline on hover
-          }
-        }
-      }
-    }
-  }
-}
-
-main {
-  color: var.$color-text-light; // Ensure text is readable on the gradient
-  padding: 2rem 0;
-}
-
-.hero {
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  height: 100vh;
+  justify-content: space-between; /* brand left, nav + toggle right */
+  gap: 1rem;
+  width: 100%;
+}
 
-  .hero-content {
-    max-width: 600px;
-    padding: 1rem;
+.brand {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var.$color-text-light;
+  text-decoration: none;
+  padding: 0.125rem 0;
+  transition: color 0.15s ease, transform 0.12s ease;
+}
 
-    .hero-title {
-      font-size: 3rem;
-      font-weight: bold;
-      margin-bottom: 1rem;
-    }
+.brand:hover,
+.brand:focus {
+  color: var.$color-accent-text;
+  transform: translateY(-1px);
+}
 
-    .hero-subtitle {
-      font-size: 1.25rem;
-      margin-bottom: 2rem;
-    }
-  }
+/* Hero content visuals */
+.hero-content {
+  max-width: 680px;
+  padding: 1rem;
+}
 
-  .btn-primary {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    text-decoration: none;
-    border-radius: 5px;
-    background-color: var.$color-accent; // Vibrant Orange
-    color: var.$color-text-light; // Light text for contrast
+.hero-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var.$color-text-light;
+  margin-bottom: 0.5rem;
+}
 
-    transition: background-color 0.3s ease, transform 0.2s ease;
+.hero-subtitle {
+  font-size: 1.125rem;
+  margin-bottom: 1.5rem;
+  color: var.$color-text-light;
+}
+
+/* Button components */
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+
+  &.btn-primary {
+    padding: 0.75rem 1.25rem;
+    background-color: var.$color-accent;
+    color: var.$color-text-light;
+    transition: transform 0.12s ease, background-color 0.12s ease;
 
     &:hover {
-      background-color: var.$color-accent-light; // Bright Orange for hover
-      transform: scale(1.05); // Slightly enlarge the button on hover
+      background-color: var.$color-accent-light;
+      transform: translateY(-2px);
     }
 
     &:focus {
-      outline: 2px solid var.$color-secondary-light; // Warm Tan for focus outline
+      outline: 2px solid var.$color-secondary-light;
       outline-offset: 2px;
     }
-
-    &:active {
-      background-color: var.$color-accent-dark; // Deep Orange for active state
-      transform: scale(0.95); // Slightly shrink the button on click
-    }
-  }
-}
-.expertise {
-  padding: 4rem 2rem;
-
-  h2 {
-    font-size: 2rem;
-    margin-bottom: 2rem;
-    text-align: center;
-  }
-
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-
-    .card {
-      background-color: var.$color-primary-light;
-      color: var.$color-text-light;
-      padding: 1.5rem;
-      border-radius: 8px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-      &:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
-      }
-    }
   }
 }
 
-footer {
-  display: flex;
-  justify-content: center;
+/* Cards and grid components */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var.$color-primary-light;
+  color: var.$color-text-light;
+  padding: 1.25rem;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  }
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: var.$color-text-light;
+  }
+
+  p {
+    margin: 0;
+    color: var.$color-text-light;
+    opacity: 0.95;
+  }
+}
+
+/* Footer visuals */
+footer p {
+  color: var.$color-text-light;
+  opacity: 0.9;
+  margin: 0;
 }

@@ -1,3 +1,6 @@
-@use "variables" as *;
+// Entry point: compose layout and components
+// Note: individual partials (@use "variables") import variables themselves.
+// Keep this file simple — it brings the structural and component modules together.
+
 @use "layout";
 @use "components";

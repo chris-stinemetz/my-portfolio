@@ -1,3 +1,13 @@
+// Layout (structural) styles
+// Purpose: page-level structure and layout concerns:
+// - resets (box-sizing), body defaults, page container sizing
+// - header placement/height (structural, not visual colors)
+// - main / hero sizing and spacing
+// - container utility for width constraints
+//
+// Keep purely presentational rules (colors, button looks, nav link colors, etc.)
+// in _components.scss so structure and visuals are separated.
+
 @use "variables" as var;
 
 *,
@@ -6,33 +16,80 @@
   box-sizing: border-box;
 }
 
+/* header height variable so hero can account for it */
+:root {
+  --header-height: 64px;
+}
+
+/* Make html/body full-height and keep page layout responsibilities to .page-container.
+   This uses a CSS Grid so header/footer live outside the scrollable main area.
+   Anchors inside <main> will scroll without being hidden behind the header. */
+html,
 body {
-  font-family: var.$font-stack;
+  height: 100%;
   margin: 0;
   padding: 0;
+}
+
+body {
+  font-family: var.$font-stack;
   line-height: 1.6;
   background-color: var.$color-bg;
   color: var.$color-text;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* Headings are structural elements; color comes from components if needed */
 h1,
 h2,
 h3 {
   margin: 0;
-  color: var.$color-accent-text-light;
 }
 
-ul {
+/* Header: structural placement only (kept in its own grid row so it does not overlap anchors).
+   Visual styling (background, link colors) belongs in _components.scss. */
+header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  //   position: fixed; /* keep header always visible */
+  left: 0;
+  right: 0;
+  top: 0;
+}
+
+/* Main becomes the scroll container — anchors inside main will scroll into view
+   without being hidden by the header. */
+main {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  /* keep some breathing room but no duplicate top offset */
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+/* Hero is a page-level section: control sizing and centering */
+.hero {
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Footer structural layout */
+footer {
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Basic list reset for usage in navigation or other lists */
+ul.reset {
   list-style: none;
   padding: 0;
   margin: 0;
-}
-
-a {
-  color: var.$color-accent-text-light;
-  text-decoration: none;
-
-  &:hover {
-    color: var.$color-accent-text;
-  }
 }
