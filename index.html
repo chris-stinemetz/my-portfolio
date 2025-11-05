@@ -3,89 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chris Stinemetz | Portfolio</title>
+    <title>StinerDev</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" type="image/png" href="/src/assets/images/vite.svg" />
   </head>
   <body>
-    <div class="page-container">
-      <header>
-        <nav>
-          <ul>
-            <li><a href="#hero">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#expertise">Expertise</a></li>
-          </ul>
-        </nav>
-      </header>
+    <div class="container">
+      <div class="grid-layout">
+        <main class="main-container">
+          <div class="terminal__header">
+            <h1 class="main-content">StinerDev</h1>
 
-      <main id="main-content">
-        <!-- Hero Section -->
-        <section id="hero" class="hero">
-          <div class="hero-content">
-            <h1 class="hero-title">Hi, I'm Chris Stinemetz</h1>
-            <p class="hero-subtitle">
-              DevOps engineer passionate about automation, cloud, and building
-              cool tools.
-            </p>
-            <a href="#expertise" class="btn btn-primary">View My Expertise</a>
-          </div>
-          <div class="hero-about">
-            <h2>About Me</h2>
-            <p>
-              I am a DevOps engineer with expertise in Kubernetes, Docker, and
-              GitOps workflows. I specialize in managing clusters, deploying
-              workloads, and building Helm charts to support scalable
-              applications. I also have experience with ArgoCD for GitOps,
-              Crossplane for infrastructure as code (IaC), and crafting
-              efficient Dockerfiles.
-            </p>
-          </div>
-        </section>
-
-        <!-- Expertise Section -->
-        <section id="expertise" class="expertise">
-          <div class="container">
-            <h2>My Expertise</h2>
-            <div class="cards">
-              <div class="card">
-                <h3>Kubernetes</h3>
-                <p>
-                  Managing clusters, deploying workloads, and building Helm
-                  charts to support scalable applications.
-                </p>
-              </div>
-              <div class="card">
-                <h3>GitOps</h3>
-                <p>
-                  Implementing GitOps workflows using ArgoCD for automated and
-                  reliable deployments.
-                </p>
-              </div>
-              <div class="card">
-                <h3>Infrastructure as Code</h3>
-                <p>
-                  Building and managing infrastructure using Crossplane for IaC.
-                </p>
-              </div>
-              <div class="card">
-                <h3>Docker</h3>
-                <p>
-                  Crafting efficient Dockerfiles and containerizing applications
-                  for development and production.
-                </p>
-              </div>
+            <div class="svg">
+              <img
+                src="/src/assets/images/logo-custom.svg"
+                alt="logo"
+                class="terminal__logo"
+              />
             </div>
           </div>
-        </section>
-      </main>
-
-      <footer>
-        <p>&copy; 2025 Chris Stinemetz. All rights reserved.</p>
-      </footer>
+          <p class="terminal__intro">
+            hey there! i'm Chris Stinemetz, a Software Engineer interested in
+            ai, web dev, devops, and more.
+          </p>
+          <nav class="terminal__nav">
+            <a href="./pages/about.html" class="terminal__link">-&gt;/about</a>
+            <a href="./pages/projects.html" class="terminal__link"
+              >-&gt;/projects</a
+            >
+            <a href="./pages/blog.html" class="terminal__link">-&gt;/blog</a>
+            <a href="./pages/pics.html" class="terminal__link">-&gt;/pics</a>
+            <a href="./pages/contact.html" class="terminal__link"
+              >-&gt;/contact</a
+            >
+          </nav>
+        </main>
+      </div>
     </div>
 
     <script type="module" src="/src/main.ts"></script>

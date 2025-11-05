@@ -1,145 +1,226 @@
-@use "_variables" as var;
+@use "variables" as var;
 
-.gradient-background {
-  background: linear-gradient(
-    360deg,
-    var.$gradient-start,
-    var.$gradient-middle,
-    var.$gradient-end
-  );
-  color: var.$color-text-light; // Ensure text is readable on the gradient
+.svg {
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  transition: transform 1.5s;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &:hover {
+    cursor: pointer;
+    transform: rotate(360deg);
+  }
 }
 
-.page-container {
-  // @extend .gradient-background;
-  background: var.$color-primary-dark;
-  color: var.$color-text-light; // Ensure text is readable on the gradient
-  min-height: 100vh; // Ensure it covers the full viewport height
-  display: flex;
-  flex-direction: column;
+.main-content {
+  font-family: Space Mono, monospace;
+  font-weight: 600;
+  line-height: 1.375;
+  color: var.$color-bg-dark;
+  font-variant-ligatures: no-common-ligatures;
+  letter-spacing: -2%;
 }
 
-header {
-  padding: 1rem 2rem; // Add padding to move the navbar away from the edges
-  position: sticky; // Make the navbar stick to the top
-  top: 0; // Ensure it stays at the top
-  z-index: 1000; // Ensure it stays above other content
-
-  nav {
+.terminal {
+  &__header {
     display: flex;
-    justify-content: flex-end; // Align links to the right
-    align-items: center; // Vertically center the links
-    gap: 2rem; // Add spacing between the links
-
-    ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem; // Evenly space the links
-      padding: 0;
-      margin: 0;
-
-      li {
-        a {
-          color: #fff; // Set the text color to white
-          text-decoration: none;
-          font-weight: bold; // Make the links stand out
-          font-size: 1rem; // Adjust the font size
-
-          &:hover {
-            text-decoration: underline; // Add underline on hover
-          }
-        }
-      }
-    }
-  }
-}
-
-main {
-  color: var.$color-text-light; // Ensure text is readable on the gradient
-  padding: 2rem 0;
-}
-
-.hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  height: 100vh;
-
-  .hero-content {
-    max-width: 600px;
-    padding: 1rem;
-
-    .hero-title {
-      font-size: 3rem;
-      font-weight: bold;
-      margin-bottom: 1rem;
-    }
-
-    .hero-subtitle {
-      font-size: 1.25rem;
-      margin-bottom: 2rem;
-    }
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeInUp 0.6s ease-out forwards;
   }
 
-  .btn-primary {
+  &__name {
+    font-size: 3rem;
+    font-weight: 400;
+    color: var.$color-accent-text;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  &__intro {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var.$color-text;
+    margin: 1rem 0 2rem;
+    line-height: 1.75;
+    opacity: 0;
+    animation: fadeInUp 0.6s ease-out 0.1s forwards;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  &__link {
+    color: var.$color-accent-text-light;
+    font-weight: 400;
     display: inline-block;
-    padding: 0.75rem 1.5rem;
-    text-decoration: none;
-    border-radius: 5px;
-    background-color: var.$color-accent; // Vibrant Orange
-    color: var.$color-text-light; // Light text for contrast
+    position: relative;
+    font-size: 1.5rem;
+    opacity: 0;
+    animation: fadeInUp 0.6s ease-out forwards;
 
-    transition: background-color 0.3s ease, transform 0.2s ease;
+    &::after,
+    &::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 2px;
+
+      // Option 1: Olive green to vibrant orange (your theme gradient)
+      // background: linear-gradient(
+      //   to right,
+      //   var.$color-primary,
+      //   var.$color-accent
+      // );
+
+      // Option 2: Earthy brown to orange (warm earthy tones)
+      // background: linear-gradient(
+      //   to right,
+      //   var.$color-secondary,
+      //   var.$color-accent-light
+      // );
+
+      // Option 3: Deep orange to bright orange (monochromatic)
+      // background: linear-gradient(
+      //   to right,
+      //   var.$color-accent-dark,
+      //   var.$color-accent-light
+      // );
+
+      // Option 4: Three-color gradient (full theme)
+      background: linear-gradient(
+        to right,
+        var.$gradient-start,
+        var.$gradient-middle,
+        var.$gradient-end
+      );
+
+      bottom: -5px;
+      left: 0;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s ease-out;
+    }
+
+    &::before {
+      top: -5px;
+      transform-origin: left;
+    }
 
     &:hover {
-      background-color: var.$color-accent-light; // Bright Orange for hover
-      transform: scale(1.05); // Slightly enlarge the button on hover
+      color: var.$color-accent-text;
+
+      &::after,
+      &::before {
+        transform: scaleX(1);
+      }
     }
 
-    &:focus {
-      outline: 2px solid var.$color-secondary-light; // Warm Tan for focus outline
-      outline-offset: 2px;
+    &:nth-child(1) {
+      animation-delay: 0.2s;
     }
-
-    &:active {
-      background-color: var.$color-accent-dark; // Deep Orange for active state
-      transform: scale(0.95); // Slightly shrink the button on click
+    &:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+    &:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+    &:nth-child(4) {
+      animation-delay: 0.5s;
+    }
+    &:nth-child(5) {
+      animation-delay: 0.6s;
     }
   }
-}
-.expertise {
-  padding: 4rem 2rem;
 
-  h2 {
-    font-size: 2rem;
-    margin-bottom: 2rem;
-    text-align: center;
-  }
+  &__back {
+    display: inline-block;
+    color: var.$color-accent-text-light;
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s ease;
 
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
+    .arrow {
+      display: inline-block;
+      margin-right: 0.5ch;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
 
-    .card {
-      background-color: var.$color-primary-light;
-      color: var.$color-text-light;
-      padding: 1.5rem;
-      border-radius: 8px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    &:hover {
+      color: var.$color-accent-text;
 
-      &:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+      .arrow {
+        transform: translateX(-0.3em);
       }
     }
   }
+
+  &__content {
+    margin-top: 2rem;
+
+    p {
+      margin-bottom: 1rem;
+    }
+  }
 }
 
-footer {
-  display: flex;
-  justify-content: center;
+// Keyframe animation
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 600px) {
+  .terminal {
+    &__header {
+      flex-direction: column-reverse;
+      gap: 0.5rem;
+      align-items: flex-start;
+    }
+
+    &__name {
+      font-size: 2.5rem;
+    }
+
+    &__intro {
+      font-size: 1.125rem;
+    }
+
+    &__nav {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    &__link {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+// Disable animations for users who prefer reduced motion
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: 0ms !important;
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
 }
