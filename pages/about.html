@@ -3,23 +3,112 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About - Your Name</title>
+    <title>About - StinerDev</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div class="container">
-      <main class="terminal">
-        <a href="/" class="terminal__back">←/home</a>
-        <h1 class="terminal__name">about</h1>
-        <div class="terminal__content">
-          <p>Content coming soon...</p>
-        </div>
-      </main>
+      <div class="grid-layout">
+        <main class="main-container">
+          <nav class="terminal__page-nav">
+            <a href="/" class="terminal__nav-link">
+              <span class="arrow">←</span>
+              <span class="slash">/</span>home
+            </a>
+            <a
+              href="/pages/about.html"
+              class="terminal__nav-link terminal__nav-link--active"
+            >
+              <span class="arrow">→</span>
+              <span class="slash">/</span>about
+            </a>
+            <a href="/pages/projects.html" class="terminal__nav-link">
+              <span class="arrow">→</span>
+              <span class="slash">/</span>projects
+            </a>
+            <a href="/pages/blog.html" class="terminal__nav-link">
+              <span class="arrow">→</span>
+              <span class="slash">/</span>blog
+            </a>
+            <a href="/pages/pics.html" class="terminal__nav-link">
+              <span class="arrow">→</span>
+              <span class="slash">/</span>pics
+            </a>
+            <a href="/pages/contact.html" class="terminal__nav-link">
+              <span class="arrow">→</span>
+              <span class="slash">/</span>contact
+            </a>
+          </nav>
+          <div class="terminal__content">
+            <h2>about me</h2>
+
+            <p>
+              I'm a software engineer with a passion for building robust data
+              infrastructure and cloud-native solutions. Over the years, I've
+              worked across the full stack of modern data engineering and
+              DevOps.
+            </p>
+
+            <h3>expertise</h3>
+
+            <div class="expertise-grid">
+              <div class="expertise-item">
+                <h4>📊 Data Engineering</h4>
+                <p>
+                  Deep experience with data warehouses (Snowflake), databases
+                  (Oracle, MySQL, PostgreSQL), and building scalable ETL
+                  pipelines using Logstash from diverse sources including
+                  databases, Azure Storage, and Kafka.
+                </p>
+              </div>
+
+              <div class="expertise-item">
+                <h4>🚀 Orchestration</h4>
+                <p>
+                  Expert in deploying and maintaining Apache Airflow on
+                  Kubernetes clusters, authoring complex DAGs for ETL workflows,
+                  and ensuring reliable data pipeline execution.
+                </p>
+              </div>
+
+              <div class="expertise-item">
+                <h4>☸️ Cloud & DevOps</h4>
+                <p>
+                  Extensive Kubernetes experience (Azure AKS), deploying
+                  workloads, authoring Helm charts, and managing ArgoCD in
+                  enterprise environments. Proficient with Jenkins CI/CD and
+                  GitOps workflows.
+                </p>
+              </div>
+            </div>
+
+            <h3>tech stack</h3>
+            <ul class="tech-list">
+              <li>
+                <strong>Data:</strong> Snowflake, Oracle, MySQL, PostgreSQL,
+                Logstash, Kafka
+              </li>
+              <li>
+                <strong>Orchestration:</strong> Apache Airflow, Kubernetes,
+                Helm, ArgoCD
+              </li>
+              <li>
+                <strong>Cloud:</strong> Azure (AKS, Storage), AWS (optional if
+                you have it)
+              </li>
+              <li><strong>DevOps:</strong> Jenkins, Git, GitOps, CI/CD</li>
+              <li>
+                <strong>Languages:</strong> Python, SQL, Bash, (add others)
+              </li>
+            </ul>
+          </div>
+        </main>
+      </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

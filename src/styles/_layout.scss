@@ -18,7 +18,7 @@ html {
 body {
   display: flex;
   flex-direction: column;
-  background-color: var.$color-primary;
+  background-color: var.$color-primary-light;
   color: var.$color-text;
   min-height: 100vh;
   height: 100%;
@@ -28,23 +28,33 @@ body {
 .main-container {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: left;
   height: 100%;
   max-height: calc(100vh - 12rem);
   margin: 0 1.5rem;
+  padding-top: 1rem;
+}
+
+// Override for homepage (with terminal__header)
+.main-container:has(.terminal__header) {
+  justify-content: center;
+  padding-top: 0;
 }
 
 .main-content {
   font-weight: 600;
-  opacity: 0;
-  animation: fadeInUp 0.6s ease-out 0.1s forwards;
 }
 
 .container {
   height: 100%;
   display: grid;
-  place-items: center;
+  place-items: start center; // Changed from 'center' to 'start center' - aligns to top, centers horizontally
+}
+
+// Override for homepage to keep it centered
+.container:has(.terminal__header) {
+  place-items: center; // Keep homepage centered both ways
 }
 
 .grid-layout {
