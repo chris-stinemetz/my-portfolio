@@ -1,0 +1,53 @@
+// Font
+$font-stack: "Space Mono", monospace;
+
+// Primary Colors
+$color-primary: rgba(56, 89, 74, 0.8); // Deep Olive Green with 80% opacity
+$color-primary-light: rgba(
+  95,
+  114,
+  92,
+  0.8
+); // Muted Olive Green with 80% opacity
+$color-primary-dark: rgba(44, 69, 56, 0.8); // Dark Olive Green with 80% opacity
+
+// Secondary Colors
+$color-secondary: rgba(89, 70, 34, 0.8); // Earthy Brown with 80% opacity
+$color-secondary-light: rgba(217, 143, 78, 0.8); // Warm Tan with 80% opacity
+$color-secondary-dark: rgba(74, 55, 27, 0.8); // Dark Brown with 80% opacity
+
+// Accent Colors
+$color-accent: rgba(242, 134, 39, 0.8); // Vibrant Orange with 80% opacity
+$color-accent-light: rgba(242, 113, 39, 0.8); // Bright Orange with 80% opacity
+$color-accent-dark: rgba(194, 94, 31, 0.8); // Deep Orange with 80% opacity
+
+// Accent Font Colors
+$color-accent-text: rgba(
+  242,
+  134,
+  39,
+  1
+); // Vibrant Orange for headings or highlights
+$color-accent-text-light: rgba(
+  242,
+  113,
+  39,
+  1
+); // Bright Orange for subtle accents
+$color-accent-text-dark: rgba(
+  194,
+  94,
+  31,
+  1
+); // Deep Orange for strong emphasis
+
+// Neutral Colors
+$color-bg: rgba(253, 253, 253, 1); // Light Background (fully opaque)
+$color-bg-dark: rgba(18, 18, 18, 1); // Dark Background (fully opaque)
+$color-text: rgba(34, 34, 34, 1); // Dark Text (fully opaque)
+$color-text-light: rgba(241, 241, 241, 1); // Light Text (fully opaque)
+
+// Gradient Colors
+$gradient-start: $color-primary; // Use primary color with transparency
+$gradient-middle: $color-secondary; // Use secondary color with transparency
+$gradient-end: $color-accent; // Use accent color with transparency

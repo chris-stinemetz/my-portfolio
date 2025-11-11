@@ -1,31 +1,39 @@
-# Node modules
-node_modules/
+node_modules
 
-# Local env / secrets
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+/.svelte-kit
+/build
+/dist
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+!.env.test
 
-# Private keys / certs
-*.pem
-*.key
-*.p12
-*.pfx
-*.secret
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
 
-# Tooling / caches
-.cache
-.vite
-coverage
-.nyc_output
-
-# Build artifacts
-dist
-build
-
-# Editor directories and files (keep extensions.json)
+# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
-# OS / misc
-.DS_Store
+# Old build artifacts (if any remain)
+index.html
+pages/
