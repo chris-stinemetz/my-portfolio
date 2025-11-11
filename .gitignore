@@ -36,4 +36,4 @@ vite.config.ts.timestamp-*
 
 # Old build artifacts (if any remain)
 index.html
-pages/
+pages/dist/
