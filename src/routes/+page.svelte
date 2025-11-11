@@ -1,3 +1,7 @@
+<script>
+	import { base } from '$app/paths';
+</script>
+
 <div class="grid-layout">
 	<section class="home-content">
 		<div class="terminal__header">
@@ -6,7 +10,7 @@
 			</h1>
 
 			<div class="svg">
-				<img src="/src/assets/images/logo-custom.svg" alt="logo" class="terminal__logo" />
+				<img src="{base}/images/logo-custom.svg" alt="logo" class="terminal__logo" />
 			</div>
 		</div>
 
