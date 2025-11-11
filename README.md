@@ -1,44 +1,38 @@
-# 🧑‍💻 Chris Stinemetz – Portfolio
+# sv
 
-A modern, lightweight personal portfolio built with **Vite**, **TypeScript**, and **SCSS** — designed to showcase projects, experience, and contact information.
+Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
 
-This site is fully static, fast, and deployed automatically to **GitHub Pages** via **GitHub Actions**.
+## Creating a project
 
----
+If you're seeing this, you've probably already done this step. Congrats!
 
-## 🚀 Tech Stack
+```sh
+# create a new project in the current directory
+npx sv create
 
-| Category   | Tool / Library                                        |
-| ---------- | ----------------------------------------------------- |
-| Build Tool | [Vite](https://vitejs.dev/)                           |
-| Language   | [TypeScript](https://www.typescriptlang.org/)         |
-| Styling    | [SCSS (Sass)](https://sass-lang.com/)                 |
-| Deployment | [GitHub Pages](https://pages.github.com/)             |
-| CI/CD      | [GitHub Actions](https://github.com/features/actions) |
-
----
-
-## 🗂️ Project Structure
-
+# create a new project in my-app
+npx sv create my-app
 ```
-├── index.html
-├── package.json
-├── package-lock.json
-├── README.md
-├── src
-│   ├── assets
-│   │   ├── fonts
-│   │   └── images
-│   │       ├── typescript.svg
-│   │       └── vite.svg
-│   ├── main.ts
-│   ├── scripts
-│   │   └── theme.ts
-│   └── styles
-│       ├── _components.scss
-│       ├── _layout.scss
-│       ├── main.scss
-│       └── _variables.scss
-├── tsconfig.json
-└── vite.config.ts
+
+## Developing
+
+Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+
+```sh
+npm run dev
+
+# or start the server and open the app in a new browser tab
+npm run dev -- --open
 ```
+
+## Building
+
+To create a production version of your app:
+
+```sh
+npm run build
+```
+
+You can preview the production build with `npm run preview`.
+
+> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
