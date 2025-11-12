@@ -102,9 +102,6 @@
 		justify-content: space-between;
 		align-items: center;
 		padding: 1rem 2rem;
-		max-width: 1200px;
-		width: 100%;
-		margin: 0 auto; // Center the nav
 		background: rgba(255, 255, 255, 0.02);
 		backdrop-filter: blur(10px);
 		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -114,6 +111,7 @@
 			border-bottom: none;
 			padding: 0;
 			max-width: 800px; // Match your home-content max-width
+			margin: 0 auto;
 			margin-top: 2rem;
 
 			.home-link {
