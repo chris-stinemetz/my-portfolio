@@ -21,26 +21,55 @@
 			<br />
 			<span class="description">building scalable data infrastructure & cloud-native solutions</span
 			>
-			<span class="tech-stack">
-				<span class="tech-item">kubernetes</span>
-				<span class="bullet">•</span>
-				<span class="tech-item">airflow</span>
-				<span class="bullet">•</span>
-				<span class="tech-item">etl</span>
-				<span class="bullet">•</span>
-				<span class="tech-item">devops</span>
-			</span>
 		</p>
+
+		<div class="tech-categories">
+			<div class="tech-category">
+				<span class="category-label">orchestration:</span>
+				<span class="tech-stack">
+					<span class="tech-item">Kubernetes</span>
+					<span class="bullet">•</span>
+					<span class="tech-item">ArgoCD</span>
+					<span class="bullet">•</span>
+					<span class="tech-item">Helm</span>
+				</span>
+			</div>
+			<div class="tech-category">
+				<span class="category-label">infrastructure:</span>
+				<span class="tech-stack">
+					<span class="tech-item">Azure</span>
+					<span class="bullet">•</span>
+					<span class="tech-item">Terraform</span>
+					<span class="bullet">•</span>
+					<span class="tech-item">Crossplane</span>
+					<span class="bullet">•</span>
+					<span class="tech-item">GitOps</span>
+				</span>
+			</div>
+			<div class="tech-category">
+				<span class="category-label">data & monitoring:</span>
+				<span class="tech-stack">
+					<span class="tech-item">Elasticsearch</span>
+					<span class="bullet">•</span>
+					<span class="tech-item">Airflow</span>
+					<span class="bullet">•</span>
+					<span class="tech-item">Python</span>
+				</span>
+			</div>
+		</div>
 	</section>
 </div>
 
 <style lang="scss">
 	@use '$lib/styles/variables' as var;
 
+	/* ==========================================================================
+       Layout & Grid
+       ========================================================================== */
+
 	.grid-layout {
 		position: relative;
 
-		// Add subtle animated background gradient
 		&::before {
 			content: '';
 			position: absolute;
@@ -55,21 +84,51 @@
 		}
 	}
 
-	@keyframes pulse {
-		0%,
-		100% {
-			transform: scale(1);
-			opacity: 0.03;
-		}
-		50% {
-			transform: scale(1.1);
-			opacity: 0.05;
-		}
-	}
-
 	.home-content {
 		position: relative;
 		z-index: 1;
+	}
+
+	/* ==========================================================================
+       Header Section
+       ========================================================================== */
+
+	.terminal__header {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+		margin-bottom: 2rem;
+	}
+
+	.main-content {
+		font-family: 'Space Mono', monospace;
+		font-weight: 600;
+		font-size: 3.5rem;
+		line-height: 1.2;
+		font-variant-ligatures: no-common-ligatures;
+		letter-spacing: -0.02em;
+		margin: 0;
+
+		.highlight-text {
+			color: var.$color-primary-dark;
+			text-shadow: 0 0 30px var.$color-accent;
+		}
+
+		.accent-text {
+			color: var.$color-primary-dark;
+			position: relative;
+
+			&::after {
+				content: '';
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				width: 100%;
+				height: 3px;
+				background: linear-gradient(90deg, var.$color-accent, var.$color-accent-light);
+				animation: slideIn 1s ease-out;
+			}
+		}
 	}
 
 	.svg {
@@ -91,67 +150,10 @@
 		}
 	}
 
-	.main-content {
-		font-family: 'Space Mono', monospace;
-		font-weight: 600;
-		font-size: 3.5rem;
-		line-height: 1.2;
-		font-variant-ligatures: no-common-ligatures;
-		letter-spacing: -0.02em;
-		margin: 0;
+	/* ==========================================================================
+       Intro Section
+       ========================================================================== */
 
-		.highlight-text {
-			color: var.$color-accent-text;
-			text-shadow: 0 0 30px var.$color-accent;
-			animation: glow 3s ease-in-out infinite;
-		}
-
-		.accent-text {
-			color: var.$color-primary-dark;
-			position: relative;
-
-			&::after {
-				content: '';
-				position: absolute;
-				bottom: 0;
-				left: 0;
-				width: 100%;
-				height: 3px;
-				background: linear-gradient(90deg, var.$color-accent, var.$color-accent-light);
-				animation: slideIn 1s ease-out;
-			}
-		}
-	}
-
-	@keyframes glow {
-		0%,
-		100% {
-			text-shadow: 0 0 20px var.$color-accent;
-		}
-		50% {
-			text-shadow:
-				0 0 40px var.$color-accent-light,
-				0 0 60px var.$color-accent;
-		}
-	}
-
-	@keyframes slideIn {
-		from {
-			transform: scaleX(0);
-			transform-origin: left;
-		}
-		to {
-			transform: scaleX(1);
-			transform-origin: left;
-		}
-	}
-
-	.terminal__header {
-		display: flex;
-		align-items: center;
-		gap: 1.5rem;
-		margin-bottom: 2rem;
-	}
 	.terminal__intro {
 		font-size: 1.25rem;
 		font-weight: 300;
@@ -162,13 +164,12 @@
 		.name-highlight {
 			font-weight: 700;
 			font-size: 1.5rem;
+			text-shadow: 0 0 30px var.$color-primary-dark;
 			color: var.$color-accent-text;
-			text-shadow: 0 0 20px var.$color-accent;
-			// Remove gradient that was making it hard to read
 		}
 
 		.divider {
-			color: var.$color-accent-light;
+			color: var.$color-primary-dark;
 			margin: 0 0.5rem;
 			font-weight: 700;
 			font-size: 1.3rem;
@@ -179,33 +180,61 @@
 			font-weight: 600;
 			font-style: italic;
 			font-size: 1.2rem;
+			text-shadow: 0 0 30px var.$color-primary-dark;
 		}
 
 		.description {
 			display: block;
 			margin-top: 0.75rem;
 			color: var.$color-text-light;
-			font-size: 1.15rem;
+			text-shadow: 0 0 30px var.$color-primary-dark;
+			font-size: 1.25rem;
 			font-weight: 400;
+		}
+	}
+
+	/* ==========================================================================
+       Tech Categories
+       ========================================================================== */
+
+	.tech-categories {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		margin-top: 1.5rem;
+		font-family: 'Space Mono', monospace;
+	}
+
+	.tech-category {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+
+		.category-label {
+			color: var.$color-primary-dark;
+			font-weight: 700;
+			font-size: 1.25rem;
+			text-transform: lowercase;
+			letter-spacing: 0.05em;
+			min-width: 140px;
 		}
 
 		.tech-stack {
 			display: flex;
 			flex-wrap: wrap;
-			gap: 0.75rem;
-			margin-top: 1rem;
-			font-size: 1rem;
-			font-weight: 600;
-			font-family: 'Space Mono', monospace;
-			letter-spacing: 0.05em;
+			gap: 0.5rem;
+			align-items: center;
 		}
 
 		.tech-item {
 			color: var.$color-accent-text-dark;
 			background: var.$color-primary-light;
-			padding: 0.35rem 0.75rem;
-			border-radius: 6px;
+			padding: 0.3rem 0.65rem;
+			border-radius: 4px;
 			border: 1px solid var.$color-primary;
+			font-size: 1.25rem;
+			font-weight: 500;
 			transition: all 0.3s ease;
 			position: relative;
 			overflow: hidden;
@@ -238,8 +267,40 @@
 		.bullet {
 			color: var.$color-accent;
 			font-weight: bold;
+			font-size: 0.85rem;
 		}
 	}
+
+	/* ==========================================================================
+       Animations
+       ========================================================================== */
+
+	@keyframes pulse {
+		0%,
+		100% {
+			transform: scale(1);
+			opacity: 0.03;
+		}
+		50% {
+			transform: scale(1.1);
+			opacity: 0.05;
+		}
+	}
+
+	@keyframes slideIn {
+		from {
+			transform: scaleX(0);
+			transform-origin: left;
+		}
+		to {
+			transform: scaleX(1);
+			transform-origin: left;
+		}
+	}
+
+	/* ==========================================================================
+       Media Queries
+       ========================================================================== */
 
 	@media (max-width: 600px) {
 		.svg {
@@ -267,15 +328,30 @@
 			.description {
 				font-size: 1rem;
 			}
+		}
 
-			.tech-stack {
-				margin-top: 0.75rem;
-				gap: 0.5rem;
+		.tech-categories {
+			gap: 0.75rem;
+			margin-top: 1rem;
+		}
+
+		.tech-category {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.5rem;
+
+			.category-label {
+				min-width: auto;
+				font-size: 0.85rem;
 			}
 
 			.tech-item {
-				font-size: 0.9rem;
+				font-size: 0.8rem;
 				padding: 0.25rem 0.5rem;
+			}
+
+			.bullet {
+				font-size: 0.75rem;
 			}
 		}
 	}
@@ -289,10 +365,8 @@
 			transition-duration: 0ms !important;
 		}
 
-		.svg {
-			&:hover {
-				transform: none;
-			}
+		.svg:hover {
+			transform: none;
 		}
 	}
 </style>

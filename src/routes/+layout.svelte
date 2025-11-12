@@ -137,6 +137,10 @@
 	}
 
 	a.nav {
+		color: var.$color-primary-dark;
+		text-decoration: none;
+		transition: color 0.2s ease;
+
 		position: relative;
 		font-size: 1.5rem;
 		font-family: 'Space Mono', monospace;
