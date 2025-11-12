@@ -227,7 +227,7 @@
 		}
 
 		.tech-item {
-			color: var.$color-accent-text-dark;
+			color: var.$color-primary-dark;
 			background: var.$color-primary-light;
 			padding: 0.3rem 0.65rem;
 			border-radius: 4px;
