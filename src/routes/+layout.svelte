@@ -74,12 +74,14 @@
 
 	.layout {
 		min-height: 100vh;
+		width: 100%;
 
 		&.home {
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
+			padding: 2rem; // Add equal padding on all sides
 		}
 	}
 
@@ -87,10 +89,11 @@
 		width: 100%;
 		padding: 2rem;
 		max-width: 1200px;
+		margin: 0 auto; // Center the main content
 
 		&.home {
-			text-align: left;
-			padding: 0 2rem 2rem 2rem;
+			padding: 0; // Remove padding since .layout.home handles it
+			max-width: 800px; // Match your home-content max-width
 		}
 	}
 
@@ -101,6 +104,7 @@
 		padding: 1rem 2rem;
 		max-width: 1200px;
 		width: 100%;
+		margin: 0 auto; // Center the nav
 		background: rgba(255, 255, 255, 0.02);
 		backdrop-filter: blur(10px);
 		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -108,12 +112,9 @@
 		&.home {
 			background: transparent;
 			border-bottom: none;
-			position: static;
-			transform: none;
-			flex-direction: row;
-			align-items: center;
-			padding: 0 2rem 1rem 2rem;
-			gap: 2rem;
+			padding: 0;
+			max-width: 800px; // Match your home-content max-width
+			margin-top: 2rem;
 
 			.home-link {
 				display: none;
@@ -123,6 +124,8 @@
 				flex-direction: row;
 				align-items: center;
 				gap: 2rem;
+				justify-content: center;
+				width: 100%;
 			}
 
 			a.nav {
@@ -130,7 +133,6 @@
 			}
 		}
 	}
-
 	.nav-links {
 		display: flex;
 		gap: 2rem;

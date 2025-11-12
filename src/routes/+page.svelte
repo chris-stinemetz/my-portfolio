@@ -42,8 +42,8 @@
 					<span class="tech-item">Terraform</span>
 					<span class="bullet">•</span>
 					<span class="tech-item">Crossplane</span>
-					<span class="bullet">•</span>
-					<span class="tech-item">GitOps</span>
+					<!-- <span class="bullet">•</span>
+					<span class="tech-item">GitOps</span> -->
 				</span>
 			</div>
 			<div class="tech-category">
@@ -69,6 +69,9 @@
 
 	.grid-layout {
 		position: relative;
+		display: flex;
+		justify-content: center;
+		width: 100%;
 
 		&::before {
 			content: '';
@@ -82,11 +85,6 @@
 			animation: pulse 8s ease-in-out infinite;
 			pointer-events: none;
 		}
-	}
-
-	.home-content {
-		position: relative;
-		z-index: 1;
 	}
 
 	/* ==========================================================================
@@ -188,7 +186,7 @@
 			margin-top: 0.75rem;
 			color: var.$color-text-light;
 			text-shadow: 0 0 30px var.$color-primary-dark;
-			font-size: 1.25rem;
+			font-size: 0.95rem;
 			font-weight: 400;
 		}
 	}
@@ -217,7 +215,8 @@
 			font-size: 1.25rem;
 			text-transform: lowercase;
 			letter-spacing: 0.05em;
-			min-width: 140px;
+			min-width: 160px; /* Increased from 140px for better alignment */
+			flex-shrink: 0;
 		}
 
 		.tech-stack {
