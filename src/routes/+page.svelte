@@ -1,5 +1,47 @@
-<script>
-	import { base } from '$app/paths';
+<script lang="ts">
+	import logoAnimation from '$lib/assets/logo/pfpin.json';
+	import { onMount, onDestroy } from 'svelte';
+	import type { AnimationItem } from 'lottie-web';
+
+	let lottie: any;
+	let lottieContainer: HTMLDivElement;
+	let animation: AnimationItem | undefined;
+
+	onMount(async () => {
+		lottie = await import('lottie-web/build/player/lottie_light.min.js');
+		console.log('Lottie loaded:', lottie);
+
+		if (lottieContainer) {
+			console.log('Container found:', lottieContainer);
+
+			animation = lottie.loadAnimation({
+				name: 'logo',
+				container: lottieContainer,
+				renderer: 'svg',
+				loop: false,
+				autoplay: true,
+				animationData: logoAnimation
+			});
+
+			console.log('Animation created:', animation);
+
+			// Add the 'logo' class when animation completes
+			if (animation) {
+				animation.addEventListener('complete', () => {
+					console.log('Animation complete! Adding logo class');
+					console.log('Container before:', lottieContainer.className);
+					lottieContainer.classList.add('logo');
+					console.log('Container after:', lottieContainer.className);
+				});
+			}
+		}
+	});
+
+	onDestroy(() => {
+		if (animation) {
+			animation.destroy();
+		}
+	});
 </script>
 
 <div class="grid-layout">
@@ -9,9 +51,7 @@
 				<span class="highlight-text">Stiner</span><span class="accent-text">Dev</span>
 			</h1>
 
-			<div class="svg">
-				<img src="{base}/images/logo-custom.svg" alt="logo" class="terminal__logo" />
-			</div>
+			<div class="logo-start" bind:this={lottieContainer}></div>
 		</div>
 
 		<p class="terminal__intro">
@@ -129,22 +169,19 @@
 		}
 	}
 
-	.svg {
+	.logo-start,
+	.logo-start:global(.logo) {
 		width: 3.75rem;
 		height: 3.75rem;
-		border-radius: 50%;
-		transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-		filter: drop-shadow(0 0 10px var.$color-accent);
+	}
 
-		img {
-			width: 100%;
-			height: 100%;
-		}
+	.logo-start:global(.logo) {
+		border-radius: 50%;
+		transition: transform 1.5s ease;
 
 		&:hover {
 			cursor: pointer;
-			transform: rotate(360deg) scale(1.1);
-			filter: drop-shadow(0 0 20px var.$color-accent-light);
+			transform: rotate(360deg);
 		}
 	}
 
@@ -298,16 +335,31 @@
 	}
 
 	/* ==========================================================================
-       Media Queries
-       ========================================================================== */
-
+   Media Queries
+   ========================================================================== */
 	@media (max-width: 600px) {
-		.svg {
+		.grid-layout {
+			padding: 0; // Remove padding
+			justify-content: flex-start; // Align content to the left instead of center
+
+			&::before {
+				display: none; // Remove background effect on mobile for better performance
+			}
+		}
+
+		.home-content {
+			max-width: 100%;
+			overflow-x: hidden;
+		}
+
+		.logo-start,
+		.logo-start:global(.logo) {
 			display: none;
 		}
 
 		.main-content {
-			font-size: 2.5rem;
+			font-size: 2rem;
+			word-break: break-word;
 		}
 
 		.terminal__header {
@@ -319,19 +371,37 @@
 
 		.terminal__intro {
 			font-size: 1rem;
+			line-height: 1.6;
 
 			.name-highlight {
 				font-size: 1.2rem;
+				display: inline; // Keep inline for same-row display
+				margin-bottom: 0;
+				color: var.$color-primary-dark;
+			}
+
+			.divider {
+				display: inline; // Keep the divider visible
+				font-size: 1rem;
+				margin: 0 0.25rem; // Reduce spacing on mobile
+				color: var.$color-accent;
+			}
+
+			.role {
+				font-size: 1rem;
+				display: inline; // Keep inline for same-row display
+				color: var.$color-primary-dark;
 			}
 
 			.description {
-				font-size: 1rem;
+				font-size: 0.9rem;
+				margin-top: 0.5rem;
 			}
 		}
-
 		.tech-categories {
-			gap: 0.75rem;
-			margin-top: 1rem;
+			display: none;
+			// gap: 1rem;
+			// margin-top: 1.5rem;
 		}
 
 		.tech-category {
@@ -341,16 +411,20 @@
 
 			.category-label {
 				min-width: auto;
-				font-size: 0.85rem;
+				font-size: 0.9rem;
+			}
+
+			.tech-stack {
+				width: 100%;
 			}
 
 			.tech-item {
-				font-size: 0.8rem;
-				padding: 0.25rem 0.5rem;
+				font-size: 0.85rem;
+				padding: 0.4rem 0.6rem;
 			}
 
 			.bullet {
-				font-size: 0.75rem;
+				font-size: 0.7rem;
 			}
 		}
 	}
@@ -364,7 +438,7 @@
 			transition-duration: 0ms !important;
 		}
 
-		.svg:hover {
+		.logo-start:global(.logo):hover {
 			transform: none;
 		}
 	}

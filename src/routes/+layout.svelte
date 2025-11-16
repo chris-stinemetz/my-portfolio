@@ -208,12 +208,25 @@
 		opacity: 1;
 	}
 
+	/* ==========================================================================
+   Media Queries
+   ========================================================================== */
+
 	@media (max-width: 600px) {
+		.layout {
+			&.home {
+				align-items: flex-start; // Left-align everything
+				justify-content: flex-start; // Stack from top instead of centering
+				padding: 1rem; // Reduce padding on mobile
+			}
+		}
+
 		main {
 			padding: 1rem;
 
 			&.home {
-				padding: 0 1rem 2rem 1rem;
+				padding: 0; // Remove all padding
+				width: 100%; // Ensure full width
 			}
 		}
 
@@ -222,16 +235,21 @@
 			flex-direction: column;
 			align-items: flex-start;
 			gap: 1rem;
+			width: 100%;
 
 			&.home {
-				padding: 0 1rem 1rem 1rem;
+				padding: 0; // Remove all padding
+				margin-top: 2rem; // Add space between main and nav
 				gap: 1rem;
 				align-items: flex-start;
+				width: 100%;
 
 				.nav-links {
 					flex-direction: column;
 					align-items: flex-start;
 					gap: 1rem;
+					justify-content: flex-start;
+					width: 100%;
 				}
 
 				a.nav {
