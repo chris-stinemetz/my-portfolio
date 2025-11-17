@@ -16,10 +16,10 @@ $color-accent: rgba(242, 134, 39, 0.8); // Vibrant Orange with 80% opacity
 $color-accent-light: rgba(242, 113, 39, 0.8); // Bright Orange with 80% opacity
 $color-accent-dark: rgba(194, 94, 31, 0.8); // Deep Orange with 80% opacity
 
-// Accent Font Colors
-$color-accent-text: rgba(242, 134, 39, 1); // Vibrant Orange for headings or highlights
+// Accent Font Colors - Adjusted for better contrast
+$color-accent-text: rgba(194, 94, 31, 1); // Use the deeper orange for better readability
 $color-accent-text-light: rgba(242, 113, 39, 1); // Bright Orange for subtle accents
-$color-accent-text-dark: rgba(194, 94, 31, 1); // Deep Orange for strong emphasis
+$color-accent-text-dark: rgba(154, 74, 21, 1); // Even darker for strong emphasis
 
 // Neutral Colors
 $color-bg: rgba(253, 253, 253, 1); // Light Background (fully opaque)

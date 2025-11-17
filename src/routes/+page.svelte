@@ -199,8 +199,8 @@
 		.name-highlight {
 			font-weight: 700;
 			font-size: 1.5rem;
-			text-shadow: 0 0 30px var.$color-primary-dark;
-			color: var.$color-accent-text;
+			text-shadow: none; // Remove competing shadow
+			color: var.$color-secondary; // Use earthy brown instead of light orange
 		}
 
 		.divider {
@@ -211,20 +211,19 @@
 		}
 
 		.role {
-			color: var.$color-accent-text-light;
+			color: var.$color-secondary; // Use earthy brown instead of light orange
 			font-weight: 600;
 			font-style: italic;
 			font-size: 1.2rem;
-			text-shadow: 0 0 30px var.$color-primary-dark;
+			text-shadow: none; // Remove competing shadow
 		}
 
 		.description {
 			display: block;
 			margin-top: 0.75rem;
-			color: var.$color-text-light;
-			text-shadow: 0 0 30px var.$color-primary-dark;
-			font-size: 0.95rem;
-			font-weight: 400;
+			color: var.$color-text; // Use standard text color instead of light
+			font-size: 1rem;
+			font-weight: 800;
 		}
 	}
 
@@ -375,22 +374,21 @@
 
 			.name-highlight {
 				font-size: 1.2rem;
-				display: inline; // Keep inline for same-row display
+				display: block;
 				margin-bottom: 0;
-				color: var.$color-primary-dark;
+				padding-bottom: 0.25rem;
+				border-bottom: 1px solid rgba(56, 89, 74, 0.3); // Subtle line with transparency
+				width: fit-content; // Only underline the text, not full width
 			}
 
 			.divider {
-				display: inline; // Keep the divider visible
-				font-size: 1rem;
-				margin: 0 0.25rem; // Reduce spacing on mobile
-				color: var.$color-accent;
+				display: none; // Hide the divider on mobile
 			}
 
 			.role {
 				font-size: 1rem;
-				display: inline; // Keep inline for same-row display
-				color: var.$color-primary-dark;
+				display: block; // Stack on its own line
+				margin-top: 0.5rem; // Space after the line
 			}
 
 			.description {
