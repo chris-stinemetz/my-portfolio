@@ -7,6 +7,15 @@
 
 	let isHome = $derived($page.url.pathname === `${base}/` || $page.url.pathname === base);
 	let currentPath = $derived($page.url.pathname);
+	let mobileMenuOpen = $state(false);
+
+	function toggleMobileMenu() {
+		mobileMenuOpen = !mobileMenuOpen;
+	}
+
+	function closeMobileMenu() {
+		mobileMenuOpen = false;
+	}
 </script>
 
 <div class="layout" class:home={isHome}>
@@ -39,26 +48,63 @@
 			</div>
 		</nav>
 	{:else}
-		<!-- Other pages: nav above main -->
+		<!-- Other pages: nav above main with hamburger menu on mobile -->
 		<nav>
-			<a class="nav home-link" href="{base}/">
+			<a class="nav home-link" href="{base}/" onclick={closeMobileMenu}>
 				<span class="arrow">←</span><span class="slash">/</span>home
 			</a>
 
-			<div class="nav-links">
-				<a class="nav" href="{base}/about" class:active={currentPath === `${base}/about`}>
+			<!-- Hamburger button (only visible on mobile) -->
+			<button
+				class="hamburger"
+				class:open={mobileMenuOpen}
+				onclick={toggleMobileMenu}
+				aria-label="Toggle menu"
+			>
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+
+			<div class="nav-links" class:mobile-open={mobileMenuOpen}>
+				<a
+					class="nav"
+					href="{base}/about"
+					class:active={currentPath === `${base}/about`}
+					onclick={closeMobileMenu}
+				>
 					<span class="arrow">→</span><span class="slash">/</span>about
 				</a>
-				<a class="nav" href="{base}/projects" class:active={currentPath === `${base}/projects`}>
+				<a
+					class="nav"
+					href="{base}/projects"
+					class:active={currentPath === `${base}/projects`}
+					onclick={closeMobileMenu}
+				>
 					<span class="arrow">→</span><span class="slash">/</span>projects
 				</a>
-				<a class="nav" href="{base}/blog" class:active={currentPath === `${base}/blog`}>
+				<a
+					class="nav"
+					href="{base}/blog"
+					class:active={currentPath === `${base}/blog`}
+					onclick={closeMobileMenu}
+				>
 					<span class="arrow">→</span><span class="slash">/</span>blog
 				</a>
-				<a class="nav" href="{base}/pics" class:active={currentPath === `${base}/pics`}>
+				<a
+					class="nav"
+					href="{base}/pics"
+					class:active={currentPath === `${base}/pics`}
+					onclick={closeMobileMenu}
+				>
 					<span class="arrow">→</span><span class="slash">/</span>pics
 				</a>
-				<a class="nav" href="{base}/contact" class:active={currentPath === `${base}/contact`}>
+				<a
+					class="nav"
+					href="{base}/contact"
+					class:active={currentPath === `${base}/contact`}
+					onclick={closeMobileMenu}
+				>
 					<span class="arrow">→</span><span class="slash">/</span>contact
 				</a>
 			</div>
@@ -81,7 +127,7 @@
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
-			padding: 2rem; // Add equal padding on all sides
+			padding: 2rem;
 		}
 	}
 
@@ -89,11 +135,11 @@
 		width: 100%;
 		padding: 2rem;
 		max-width: 1200px;
-		margin: 0 auto; // Center the main content
+		margin: 0 auto;
 
 		&.home {
-			padding: 0; // Remove padding since .layout.home handles it
-			max-width: 800px; // Match your home-content max-width
+			padding: 0;
+			max-width: 800px;
 		}
 	}
 
@@ -110,7 +156,7 @@
 			background: transparent;
 			border-bottom: none;
 			padding: 0;
-			max-width: 800px; // Match your home-content max-width
+			max-width: 800px;
 			margin: 0 auto;
 			margin-top: 2rem;
 
@@ -131,6 +177,44 @@
 			}
 		}
 	}
+
+	/* Hamburger Menu Button */
+	.hamburger {
+		display: none;
+		flex-direction: column;
+		justify-content: space-around;
+		width: 2rem;
+		height: 2rem;
+		background: transparent;
+		border: none;
+		cursor: pointer;
+		padding: 0;
+		z-index: 1001;
+
+		span {
+			width: 2rem;
+			height: 0.2rem;
+			background: var.$color-primary;
+			border-radius: 10px;
+			transition: all 0.3s ease;
+			transform-origin: center;
+		}
+
+		&.open {
+			span:nth-child(1) {
+				transform: rotate(45deg) translateY(0.6rem);
+			}
+
+			span:nth-child(2) {
+				opacity: 0;
+			}
+
+			span:nth-child(3) {
+				transform: rotate(-45deg) translateY(-0.6rem);
+			}
+		}
+	}
+
 	.nav-links {
 		display: flex;
 		gap: 2rem;
@@ -140,7 +224,6 @@
 		color: var.$color-primary-dark;
 		text-decoration: none;
 		transition: color 0.2s ease;
-
 		position: relative;
 		font-size: 1.5rem;
 		font-family: 'Space Mono', monospace;
@@ -215,9 +298,9 @@
 	@media (max-width: 600px) {
 		.layout {
 			&.home {
-				align-items: flex-start; // Left-align everything
-				justify-content: flex-start; // Stack from top instead of centering
-				padding: 1rem; // Reduce padding on mobile
+				align-items: flex-start;
+				justify-content: flex-start;
+				padding: 1rem;
 			}
 		}
 
@@ -225,21 +308,53 @@
 			padding: 1rem;
 
 			&.home {
-				padding: 0; // Remove all padding
-				width: 100%; // Ensure full width
+				padding: 0;
+				width: 100%;
 			}
 		}
 
 		nav {
 			padding: 1rem;
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 1rem;
-			width: 100%;
+			position: relative;
 
+			/* Show hamburger on non-home pages */
+			&:not(.home) {
+				.hamburger {
+					display: flex;
+				}
+
+				.nav-links {
+					position: fixed;
+					top: 0;
+					right: -100%;
+					height: 100vh;
+					width: 70%;
+					max-width: 300px;
+					background: var.$color-bg-softer;
+					border-left: 1px solid rgba(255, 255, 255, 0.1);
+					flex-direction: column;
+					align-items: flex-start;
+					gap: 2rem;
+					padding: 5rem 2rem 2rem;
+					transition: right 0.3s ease;
+					z-index: 1000;
+					box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+
+					&.mobile-open {
+						right: 0;
+					}
+				}
+
+				a.nav {
+					font-size: 1.5rem;
+					width: 100%;
+				}
+			}
+
+			/* Home page nav stays the same */
 			&.home {
-				padding: 0; // Remove all padding
-				margin-top: 2rem; // Add space between main and nav
+				padding: 0;
+				margin-top: 2rem;
 				gap: 1rem;
 				align-items: flex-start;
 				width: 100%;
@@ -258,21 +373,8 @@
 			}
 		}
 
-		.nav-links {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 1rem;
-			width: 100%;
-		}
-
-		a.nav {
-			font-size: 1.25rem;
-			width: 100%;
-		}
-
 		.home-link {
-			margin-bottom: 0.5rem;
-			width: 100%;
+			margin-bottom: 0;
 		}
 	}
 </style>
