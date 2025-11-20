@@ -1,5 +1,6 @@
 <script>
 	import { fade } from 'svelte/transition';
+	import { base } from '$app/paths';
 </script>
 
 <svelte:head>
@@ -126,8 +127,8 @@
 	</section>
 
 	<div class="cta">
-		<a href="/contact" class="button-primary"><span>Get In Touch</span></a>
-		<a href="/projects" class="button-secondary">View My Work</a>
+		<a href="{base}/contact" class="button-primary"><span>Get In Touch</span></a>
+		<a href="{base}/projects" class="button-secondary">View My Work</a>
 	</div>
 </div>
 
