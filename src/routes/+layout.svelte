@@ -306,21 +306,31 @@
 
 		main {
 			padding: 1rem;
+			padding-top: 4rem; /* Add padding for fixed nav */
 
 			&.home {
 				padding: 0;
+				padding-top: 0; /* Remove padding on home page */
 				width: 100%;
 			}
 		}
 
 		nav {
 			padding: 1rem;
-			position: relative;
+			position: fixed; /* Changed from relative to fixed */
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: 10000; /* Ensure nav is above everything */
+			background: var.$color-bg-dark; /* Use variable instead of hard-coded */
+			backdrop-filter: blur(10px); /* Add blur for better visibility */
 
 			/* Show hamburger on non-home pages */
 			&:not(.home) {
 				.hamburger {
 					display: flex;
+					position: relative;
+					z-index: 10001; /* Hamburger above nav */
 				}
 
 				.nav-links {
@@ -330,15 +340,15 @@
 					height: 100vh;
 					width: 70%;
 					max-width: 300px;
-					background: var.$color-bg-softer;
+					background: var.$color-bg-dark; /* Use variable instead of hard-coded */
 					border-left: 1px solid rgba(255, 255, 255, 0.1);
 					flex-direction: column;
 					align-items: flex-start;
 					gap: 2rem;
 					padding: 5rem 2rem 2rem;
 					transition: right 0.3s ease;
-					z-index: 1000;
-					box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+					z-index: 10000; /* Match nav z-index */
+					box-shadow: -4px 0 20px rgba(0, 0, 0, 0.5);
 
 					&.mobile-open {
 						right: 0;
@@ -353,11 +363,13 @@
 
 			/* Home page nav stays the same */
 			&.home {
+				position: static; /* Keep home nav in flow */
 				padding: 0;
 				margin-top: 2rem;
 				gap: 1rem;
 				align-items: flex-start;
 				width: 100%;
+				background: transparent;
 
 				.nav-links {
 					flex-direction: column;
