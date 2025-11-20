@@ -63,7 +63,6 @@
 						<a href="mailto:chris.stinemetz@gmail.com">chris.stinemetz@gmail.com</a>
 					</div>
 				</div>
-
 				<div class="info-item">
 					<span class="icon">🐙</span>
 					<div>
@@ -170,7 +169,7 @@
 			content: '';
 			position: absolute;
 			bottom: -2px;
-			left: 50%;.
+			left: 50%;
 			transform: translateX(-50%);
 			width: 100px;
 			height: 2px;
