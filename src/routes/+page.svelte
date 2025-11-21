@@ -48,7 +48,7 @@
 	<section class="home-content">
 		<div class="terminal__header">
 			<h1 class="main-content">
-				<span class="highlight-text">Stiner</span><span class="accent-text">Dev</span>
+				<span class="highlight-text">chris-stinemetz</span><span class="accent-text">.dev</span>
 			</h1>
 
 			<div class="logo-start" bind:this={lottieContainer}></div>
