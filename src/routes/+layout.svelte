@@ -36,12 +36,12 @@
 				<a class="nav" href="{base}/projects" class:active={currentPath === `${base}/projects`}>
 					<span class="arrow">→</span><span class="slash">/</span>projects
 				</a>
-				<a class="nav" href="{base}/blog" class:active={currentPath === `${base}/blog`}>
+				<!-- <a class="nav" href="{base}/blog" class:active={currentPath === `${base}/blog`}>
 					<span class="arrow">→</span><span class="slash">/</span>blog
 				</a>
 				<a class="nav" href="{base}/pics" class:active={currentPath === `${base}/pics`}>
 					<span class="arrow">→</span><span class="slash">/</span>pics
-				</a>
+				</a> -->
 				<a class="nav" href="{base}/contact" class:active={currentPath === `${base}/contact`}>
 					<span class="arrow">→</span><span class="slash">/</span>contact
 				</a>
@@ -83,7 +83,7 @@
 				>
 					<span class="arrow">→</span><span class="slash">/</span>projects
 				</a>
-				<a
+				<!-- <a
 					class="nav"
 					href="{base}/blog"
 					class:active={currentPath === `${base}/blog`}
@@ -98,7 +98,7 @@
 					onclick={closeMobileMenu}
 				>
 					<span class="arrow">→</span><span class="slash">/</span>pics
-				</a>
+				</a> -->
 				<a
 					class="nav"
 					href="{base}/contact"

@@ -153,6 +153,9 @@
 						<a href={repo.url} target="_blank" rel="noopener noreferrer">
 							{repo.name}
 						</a>
+						{#if repo.isFork}
+							<span class="fork-badge" title="Forked repository">🔱 Fork</span>
+						{/if}
 					</h3>
 					<div class="project-stats">
 						{#if repo.stargazerCount > 0}
@@ -421,6 +424,20 @@
 		}
 	}
 
+	.fork-badge {
+		font-size: 0.75rem;
+		padding: 0.125rem 0.5rem;
+		background: rgba(95, 140, 115, 0.2);
+		border: 1px solid var.$color-primary;
+		border-radius: 4px;
+		color: var.$color-text-muted;
+		margin-left: 0.5rem;
+		font-weight: 500;
+		display: inline-flex;
+		align-items: center;
+		vertical-align: middle;
+	}
+
 	.project-stats {
 		display: flex;
 		gap: 0.75rem;
@@ -560,6 +577,167 @@
 
 		.search-box {
 			max-width: 100%;
+		}
+	}
+
+	/* ==========================================================================
+   Media Queries
+   ========================================================================== */
+	@media (max-width: 768px) {
+		.projects-container {
+			padding: 1.5rem 1rem;
+		}
+
+		.projects-header h1 {
+			font-size: 2.25rem;
+		}
+
+		.subtitle {
+			font-size: 1rem;
+
+			.divider {
+				margin: 0 0.25rem;
+			}
+		}
+
+		.stats-section {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 1rem;
+		}
+
+		.stat-card {
+			padding: 1.5rem 1rem;
+		}
+
+		.stat-value {
+			font-size: 2rem;
+		}
+
+		.stat-label {
+			font-size: 0.85rem;
+		}
+
+		.controls {
+			gap: 1rem;
+		}
+
+		.search-box {
+			max-width: 100%;
+		}
+
+		.search-input {
+			padding: 0.75rem 1rem 0.75rem 2.75rem;
+			font-size: 0.95rem;
+		}
+
+		.filter-buttons {
+			gap: 0.5rem;
+		}
+
+		.filter-btn {
+			padding: 0.4rem 0.75rem;
+			font-size: 0.875rem;
+		}
+
+		.projects-grid {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+
+		.project-card {
+			padding: 1.5rem;
+		}
+
+		.project-header {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.75rem;
+		}
+
+		.project-card h3 {
+			font-size: 1.15rem;
+		}
+
+		.fork-badge {
+			display: block;
+			margin-left: 0;
+			margin-top: 0.25rem;
+			width: fit-content;
+		}
+
+		.project-stats {
+			width: 100%;
+			justify-content: flex-start;
+		}
+
+		.project-description {
+			font-size: 0.95rem;
+		}
+
+		.languages {
+			gap: 0.375rem;
+		}
+
+		.language-tag {
+			font-size: 0.8rem;
+			padding: 0.2rem 0.6rem;
+		}
+
+		.lang-dot {
+			width: 8px;
+			height: 8px;
+		}
+
+		.project-footer {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.75rem;
+			padding-top: 0.75rem;
+		}
+
+		.button-primary {
+			padding: 0.875rem 1.5rem;
+			font-size: 1rem;
+		}
+
+		.github-cta {
+			margin-top: 3rem;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.projects-header h1 {
+			font-size: 1.875rem;
+		}
+
+		.subtitle {
+			font-size: 0.9rem;
+			line-height: 1.5;
+		}
+
+		.stats-section {
+			grid-template-columns: 1fr;
+		}
+
+		.stat-card {
+			padding: 1.25rem 1rem;
+		}
+
+		.stat-value {
+			font-size: 1.75rem;
+		}
+
+		.project-card {
+			padding: 1.25rem;
+		}
+
+		.project-card h3 {
+			font-size: 1.05rem;
+		}
+
+		.filter-btn {
+			padding: 0.35rem 0.65rem;
+			font-size: 0.825rem;
 		}
 	}
 </style>
