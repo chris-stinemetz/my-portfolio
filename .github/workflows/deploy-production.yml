@@ -26,13 +26,14 @@ jobs:
         run: npm ci
 
       - name: Build
-        run: npm run build
         env:
+          GH_API_TOKEN: ${{ secrets.GH_API_TOKEN }} # ← ADD THIS LINE
           NODE_ENV: production
+        run: npm run build
 
       - name: Deploy to GitHub Pages (Production)
         uses: peaceiris/actions-gh-pages@v3
         with:
-          github_token: ${{ secrets.GH_API_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }} # ← Use built-in token for deployment
           publish_dir: ./build
           publish_branch: gh-pages
