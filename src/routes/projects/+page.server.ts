@@ -1,4 +1,4 @@
-import { GITHUB_TOKEN } from '$env/static/private';
+import { GH_API_TOKEN } from '$env/static/private';
 import type { PageServerLoad } from './$types';
 
 interface GitHubRepo {
@@ -106,7 +106,7 @@ export const load: PageServerLoad = async () => {
 		const response = await fetch('https://api.github.com/graphql', {
 			method: 'POST',
 			headers: {
-				Authorization: `Bearer ${GITHUB_TOKEN}`,
+				Authorization: `Bearer ${GH_API_TOKEN}`,
 				'Content-Type': 'application/json'
 			},
 			body: JSON.stringify({ query })
