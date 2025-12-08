@@ -4,7 +4,9 @@ on:
   push:
     branches:
       - main
-
+  schedule:
+    # Rebuild daily at 6am UTC to fetch fresh GitHub data
+    - cron: '0 6 * * *'
 permissions:
   contents: write
 
