@@ -15,6 +15,9 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://chris-stinemetz.github.io/my-portfolio
 
     steps:
       - name: Checkout
@@ -37,9 +40,6 @@ jobs:
 
       - name: Add .nojekyll file
         run: touch build/.nojekyll
-
-      - name: Add CNAME file for custom domain
-        run: echo "chris-stinemetz.dev" > build/CNAME
 
       - name: Deploy to GitHub Pages (Staging)
         uses: peaceiris/actions-gh-pages@v3
