@@ -1,38 +1,89 @@
-# sv
+# My Portfolio
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A personal portfolio website built with SvelteKit, showcasing my projects and experience.
 
-## Creating a project
+## 🚀 Deployment
 
-If you're seeing this, you've probably already done this step. Congrats!
+This site automatically deploys to production at [chris-stinemetz.dev](https://chris-stinemetz.dev) using GitHub Actions.
 
-```sh
-# create a new project in the current directory
-npx sv create
+### Automatic Deployments
 
-# create a new project in my-app
-npx sv create my-app
-```
+- **On push to `main`**: Triggers immediate deployment
+- **Daily at 6am UTC**: Automatic rebuild to fetch fresh GitHub data
+- **Manual trigger**: Available via GitHub Actions UI
 
-## Developing
+### Workflow
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+1. Create a feature branch
 
-```sh
+   ```bash
+   git checkout -b feature/my-change
+   ```
+
+2. Make changes and test locally
+
+   ```bash
+   npm run dev
+   ```
+
+3. Build and preview
+
+   ```bash
+   npm run build
+   npm run preview
+   ```
+
+4. Push feature branch
+
+   ```bash
+   git push origin feature/my-change
+   ```
+
+5. Create and merge Pull Request on GitHub
+
+6. Deployment happens automatically after merge!
+
+## 🛠️ Development
+
+### Setup
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
 
-# or start the server and open the app in a new browser tab
+# Open in browser
 npm run dev -- --open
 ```
 
-## Building
+### Building
 
-To create a production version of your app:
-
-```sh
+```bash
+# Create production build
 npm run build
+
+# Preview production build
+npm run preview
 ```
 
-You can preview the production build with `npm run preview`.
+## 📦 Tech Stack
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- **Framework**: SvelteKit
+- **Deployment**: GitHub Pages
+- **CI/CD**: GitHub Actions
+- **Domain**: chris-stinemetz.dev
+
+## 🔒 Branch Protection
+
+The `main` branch is protected:
+
+- PRs required before merging
+- Force pushes blocked
+- Branch deletion prevented
+- Status checks must pass
+
+---
+
+> This project was created with [`sv`](https://github.com/sveltejs/cli)
