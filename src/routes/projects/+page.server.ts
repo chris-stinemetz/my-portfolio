@@ -2,6 +2,7 @@ import { GH_API_TOKEN } from '$env/static/private';
 import type { PageServerLoad } from './$types';
 
 interface GitHubRepo {
+	id: string; // Add this line
 	name: string;
 	description: string;
 	url: string;
@@ -72,6 +73,7 @@ export const load: PageServerLoad = async () => {
                 ) {
                     totalCount
                     nodes {
+						id
                         name
                         description
                         url

@@ -126,17 +126,25 @@
 
 		<div class="filter-buttons">
 			<button
+				type="button"
 				class="filter-btn"
 				class:active={selectedFilter === 'all'}
-				onclick={() => (selectedFilter = 'all')}
+				onclick={(e) => {
+					e.preventDefault();
+					selectedFilter = 'all';
+				}}
 			>
 				All
 			</button>
 			{#each allLanguages as language}
 				<button
+					type="button"
 					class="filter-btn"
 					class:active={selectedFilter === language}
-					onclick={() => (selectedFilter = language)}
+					onclick={(e) => {
+						e.preventDefault();
+						selectedFilter = language;
+					}}
 				>
 					{language}
 				</button>
@@ -146,7 +154,7 @@
 
 	<!-- Projects Grid -->
 	<div class="projects-grid">
-		{#each filteredRepos as repo, index (repo.name)}
+		{#each filteredRepos as repo, index (repo.id)}
 			<article class="project-card" in:fly={{ y: 20, duration: 400, delay: 100 + index * 50 }}>
 				<div class="project-header">
 					<h3>
