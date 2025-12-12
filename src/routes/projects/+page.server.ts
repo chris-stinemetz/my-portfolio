@@ -70,6 +70,7 @@ export const load: PageServerLoad = async () => {
                     first: 20
                     orderBy: {field: UPDATED_AT, direction: DESC}
                     privacy: PUBLIC
+					isFork: false
                 ) {
                     totalCount
                     nodes {
