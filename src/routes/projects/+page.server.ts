@@ -2,9 +2,9 @@ import { GH_API_TOKEN } from '$env/static/private';
 import type { PageServerLoad } from './$types';
 
 interface GitHubRepo {
-	id: string; // Add this line
+	id: string;
 	name: string;
-	description: string;
+	description: string | null;
 	url: string;
 	stargazerCount: number;
 	forkCount: number;
@@ -27,7 +27,7 @@ interface GitHubRepo {
 }
 
 interface GitHubResponse {
-	data: {
+	data?: {
 		user: {
 			contributionsCollection: {
 				contributionCalendar: {
@@ -49,13 +49,19 @@ interface GitHubResponse {
 			};
 		};
 	};
+	errors?: Array<{ message: string }>;
 }
 
 export const load: PageServerLoad = async () => {
+	const now = new Date();
+	const year = now.getUTCFullYear();
+	const from = new Date(Date.UTC(year, 0, 1, 0, 0, 0, 0));
+	const to = now;
+
 	const query = `
-        query {
+        query ($from: DateTime!, $to: DateTime!) {
             user(login: "chris-stinemetz") {
-                contributionsCollection {
+                contributionsCollection(from: $from, to: $to) {
                     contributionCalendar {
                         totalContributions
                         weeks {
@@ -68,13 +74,13 @@ export const load: PageServerLoad = async () => {
                 }
                 repositories(
                     first: 20
-                    orderBy: {field: UPDATED_AT, direction: DESC}
+                    orderBy: { field: UPDATED_AT, direction: DESC }
                     privacy: PUBLIC
-					isFork: false
+                    isFork: false
                 ) {
                     totalCount
                     nodes {
-						id
+                        id
                         name
                         description
                         url
@@ -84,7 +90,7 @@ export const load: PageServerLoad = async () => {
                             name
                             color
                         }
-                        languages(first: 5, orderBy: {field: SIZE, direction: DESC}) {
+                        languages(first: 5, orderBy: { field: SIZE, direction: DESC }) {
                             edges {
                                 node {
                                     name
@@ -112,22 +118,36 @@ export const load: PageServerLoad = async () => {
 				Authorization: `Bearer ${GH_API_TOKEN}`,
 				'Content-Type': 'application/json'
 			},
-			body: JSON.stringify({ query })
+			body: JSON.stringify({
+				query,
+				variables: {
+					from: from.toISOString(),
+					to: to.toISOString()
+				}
+			})
 		});
 
 		if (!response.ok) {
-			throw new Error(`GitHub API error: ${response.statusText}`);
+			throw new Error(`GitHub API error: ${response.status} ${response.statusText}`);
 		}
 
 		const result: GitHubResponse = await response.json();
-		const userData = result.data.user;
+
+		if (result.errors?.length) {
+			throw new Error(result.errors.map((e) => e.message).join('; '));
+		}
+
+		const user = result.data?.user;
+		if (!user) {
+			throw new Error('GitHub API returned no user data');
+		}
 
 		return {
-			repos: userData.repositories.nodes,
-			totalRepos: userData.repositories.totalCount,
-			totalContributions: userData.contributionsCollection.contributionCalendar.totalContributions,
-			contributionWeeks: userData.contributionsCollection.contributionCalendar.weeks,
-			followers: userData.followers.totalCount
+			repos: user.repositories.nodes,
+			totalRepos: user.repositories.totalCount,
+			totalContributions: user.contributionsCollection.contributionCalendar.totalContributions,
+			contributionWeeks: user.contributionsCollection.contributionCalendar.weeks,
+			followers: user.followers.totalCount
 		};
 	} catch (error) {
 		console.error('Failed to fetch GitHub data:', error);
