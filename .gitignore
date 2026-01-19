@@ -37,3 +37,6 @@ vite.config.ts.timestamp-*
 # Old build artifacts (if any remain)
 index.html
 pages/dist/
+
+# Codebase directory
+.codebase/
